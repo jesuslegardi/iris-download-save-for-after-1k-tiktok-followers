@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Download Iris</title>
+  <link rel="icon" href="iris.png">
+  <script defer src="space.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #000;
+      color: #fff;
+      font-family: system-ui, sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+    canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    main {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: calc(12px + env(safe-area-inset-top)) 0 calc(12px + env(safe-area-inset-bottom));
+      background: radial-gradient(ellipse 185px 155px at center, #b0007738, transparent);
+      font-size: clamp(34px, 9.45vw, 44px);
+    }
+    .mark {
+      position: relative;
+      width: 2.31em;
+      height: 2.31em;
+      margin-bottom: .216em;
+    }
+    .mark::before {
+      content: "";
+      position: absolute;
+      inset: -18.64%;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ff00a36b, #b0007757 38%, transparent 70%);
+      filter: blur(.176em);
+    }
+    .mark img {
+      display: block;
+      position: relative;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 .275em #b00077bf);
+    }
+    h1 {
+      margin: 0;
+      font: 700 1em/1.04 system-ui, sans-serif;
+      letter-spacing: -.035em;
+      text-shadow: 0 0 .35em #ffffff47;
+    }
+    nav {
+      display: flex;
+      margin-top: .65em;
+      gap: 12px;
+    }
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5em;
+      width: clamp(146px, 40vw, 178px);
+      height: 3.375em;
+      border-radius: .7em;
+      border: 1px solid #ffffff57;
+      background: #08080c;
+      box-shadow: 0 6px 14px #000b, 0 0 10px #b000772e;
+      color: inherit;
+      text-decoration: none;
+      font-size: clamp(14px, 3.85vw, 17px);
+      touch-action: manipulation;
+      transition: transform 120ms ease-out, border-color 120ms;
+    }
+    svg { flex: none; width: 1.35em; height: 1.55em; }
+    .caption { width: 5.9em; white-space: nowrap; }
+    small {
+      display: block;
+      color: #ffffffd1;
+      font-size: .625em;
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: .02em;
+    }
+    strong {
+      display: block;
+      line-height: 1.2;
+      letter-spacing: -.02em;
+    }
+    a:focus-visible { outline: 3px solid #ff76c5; outline-offset: 4px; }
+    @media (hover: hover) { a:hover { border-color: #ff76c5; } }
+    a:active { transform: scale(.96); border-color: #ff76c5; }
+    @media (prefers-reduced-motion: reduce) {
+      a { transition: none; }
+      a:active { transform: none; }
+    }
+    @media (max-width: 319px) {
+      nav { flex-direction: column; }
+    }
+    @media (max-height: 320px) {
+      main { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas aria-hidden="true"></canvas>
+  <main>
+    <div class="mark"><img src="iris.png" alt="" width="256" height="256"></div>
+    <h1>Iris</h1>
+    <nav>
+      <a href="https://apps.apple.com/app/id6759610169">
+        <svg aria-hidden="true" viewBox="0 0 384 512" fill="currentColor">
+          <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/>
+        </svg>
+        <span class="caption"><small>Available on the</small><strong>App Store</strong></span>
+      </a>
+      <a href="https://play.google.com/store/apps/details?id=com.jesuslegardi.iris">
+        <svg aria-hidden="true" viewBox="0 0 48 52">
+          <path d="M4 3.6C3.3 4.4 2.9 5.6 2.9 7.2v37.6c0 1.6.4 2.8 1.1 3.6l20.8-22.4L4 3.6z" fill="#00D7FE"/>
+          <path d="M31.6 18.7L10.2 6.4C7.7 5 5.4 3.6 4 3.6l20.8 22.4 6.8-7.3z" fill="#00F076"/>
+          <path d="M24.8 26L4 48.4c1.4 0 3.7-1.4 6.2-2.8l21.4-12.3L24.8 26z" fill="#FF3A44"/>
+          <path d="M42.4 24.9l-10.8-6.2-6.8 7.3 6.8 7.3 10.8-6.2c2.2-1.2 2.2-3.2 0-4.4z" fill="#FFBC00"/>
+        </svg>
+        <span class="caption"><small>Available on</small><strong>Google Play</strong></span>
+      </a>
+    </nav>
+  </main>
+  <script>
+    if (/^es(-|$)/i.test(navigator.language)) {
+      document.documentElement.lang = 'es';
+      document.title = 'Descargar Iris';
+      for (const label of document.querySelectorAll('small')) label.textContent = 'Disponible en';
+    }
+  </script>
+</body>
+</html>
