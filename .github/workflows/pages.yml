@@ -9,11 +9,13 @@ permissions:
   pages: write
   id-token: write
 
-concurrency: iris-download-pages
+concurrency:
+  group: iris-download-pages
+  cancel-in-progress: true
 
 jobs:
   deploy:
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-24.04-arm
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -31,3 +33,24 @@ jobs:
           path: public
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify the published page and both assets
+        env:
+          SITE: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -eu
+          for file in index.html iris.png space.js; do
+            path="$file"
+            if [ "$file" = index.html ]; then path=""; fi
+            for attempt in {1..12}; do
+              if curl --fail --silent --show-error --max-time 15 \
+                  "${SITE%/}/$path?revision=$GITHUB_SHA&check=$attempt" -o "$RUNNER_TEMP/public-file" &&
+                  cmp -s "$file" "$RUNNER_TEMP/public-file"; then
+                break
+              fi
+              if [ "$attempt" = 12 ]; then
+                echo "::error::Published $file did not match this commit"
+                exit 1
+              fi
+              sleep 5
+            done
+          done
